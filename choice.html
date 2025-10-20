@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Gift 💝</title>
+  <style>
+    body {
+      background-color: #efafff;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff69b4;
+      font-size: 28px;
+      margin-bottom: 30px;
+      z-index: 2;
+    }
+
+    button {
+      background-color: #ffb6c1;
+      border: none;
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 20px;
+      margin: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 2;
+    }
+
+    button:hover {
+      background-color: #ff80a6;
+      color: white;
+    }
+
+    .content {
+      display: none;
+      margin-top: 20px;
+      font-size: 20px;
+      color: #444;
+      z-index: 2;
+    }
+
+    img {
+      width: 250px;
+      border-radius: 20px;
+      margin-top: 20px;
+      z-index: 2;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: #ff69b4;
+      font-size: 20px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-600px) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background music -->
+  <audio autoplay loop>
+    <!-- Replace this link with your own music if you want -->
+    <source src="https://cdn.pixabay.com/audio/2022/08/01/audio_119b785c58.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>Choose Your Surprise 🎁</h1>
+
+  <div>
+    <button onclick="showMessage()">💌 Message</button>
+    <button onclick="showImage()">🖼️ Image</button>
+  </div>
+
+  <div id="messageBox" class="content"> <br>
+    <p>Happy 18th Birthday, my love ❤️🎉<br>
+Happy 18th! I still can’t believe you’re officially an adult now. It feels like time flew by so fast, but I’m really proud of the person you’ve become so kind (Maybe?), thoughtful, and strong(I guess). You deserve all the love and happiness in the world today and every day. I’m so lucky to have you, and I’ll never stop reminding you how much you mean to me.
+I hope your day is full of smiles, love, and the people who make you happiest (especially me 😜). Here’s are some of you’re memories, dreams, and adventures. I love you mylove, Zy. ❤️
+<br><br>Always yours,<br>Syrinx</p> 
+  </div>
+
+  <div id="imageBox" class="content">
+    <!-- Replace this image with your own -->
+    <img src="download.jpg" height="300">
+    <img src="123 (1).jpg" height="300">
+    <img src="123 (2).jpg" height="300">
+    <img src="123 (3).jpg" height="300">
+    <img src="123 (4).jpg" height="300">
+    <img src="123 (7).jpg" height="300">
+    <img src="123 (8).jpg" height="300">
+    <img src="32.jpg" height="300">
+    <img src="bv.jpg" height="300">
+    <img src="zx.jpg" height="300">
+  </div>
+
+  <script>
+    // Floating hearts animation
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 500);
+
+    // Show message or image
+    function showMessage() {
+      document.getElementById("messageBox").style.display = "block";
+      document.getElementById("imageBox").style.display = "none";
+    }
+
+    function showImage() {
+      document.getElementById("messageBox").style.display = "none";
+      document.getElementById("imageBox").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
